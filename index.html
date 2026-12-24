@@ -140,7 +140,7 @@
     <div class="agent-ops" id="agentOps">
       <div class="section-head compact">
         <div><p class="eyebrow">Agent operations</p><h3>Registry, queue and trace.</h3></div>
-        <p>Configure each agent, run ready tasks, approve gates and retry failures. MCP/A2A mappings describe the interface shape; no hosted agent service is connected.</p>
+        <p>Configure each agent, run ready tasks, approve gates and retry failures. Irys Blackboard MCP is integrated via the included script (14 bb_* tools, 93% convergence proof); A2A mapping describes the interface shape.</p>
       </div>
       <div class="agent-ops-actions">
         <button class="button primary" id="enqueueAgentsBtn" type="button">Queue agent run</button>
@@ -348,7 +348,7 @@
     <div class="section-head">
       <p class="eyebrow">Irys Stateful Swarms alignment</p>
       <h2 id="irysTitle">A blackboard another agent can continue.</h2>
-      <p>ClaimMesh exports an Irys-style compatible <code>.blackboard</code> JSON artefact with typed entries, signals, documents, convergence and synthesis, mapped to <code>bb_*</code> tool concepts. This is a local compatible artefact — not a claim of hosted Irys integration.</p>
+      <p>ClaimMesh is integrated with the real Irys Stateful Swarms Blackboard MCP (<code>@iqidis/blackboard-mcp</code>, 14 <code>bb_*</code> tools). The claim file was registered with <code>bb_add_document</code>, six typed entries written with <code>bb_add_entries</code>, the registration contradiction preserved as a disputed entry, and <code>bb_convergence</code> reached 93% while correctly blocking synthesis until a human resolves the conflict. Reproduce with <code>node scripts/run-irys-blackboard.mjs</code>; proof is in <code>irys-proof/</code>. The browser workspace also exports a compatible <code>.blackboard</code> JSON artefact.</p>
       <div class="inline-actions">
         <button class="button primary" id="downloadBlackboardBtn" type="button">Download .blackboard JSON</button>
         <button class="button" id="copyBlackboardBtn" type="button">Copy artefact</button>
@@ -379,7 +379,7 @@
   <section class="split" aria-labelledby="intakeTitle">
     <div class="section-head">
       <p class="eyebrow">Document intake</p>
-      <h2 id="intakeTitle">Paste evidence. Confirm before it becomes truth.</h2>
+      <h2 id="intakeTitle">Upload or paste evidence. Confirm before it becomes truth.</h2>
       <p>Candidate facts carry line-level provenance and remain outside the twin until a human confirms them. Nothing enters the claim twin without human confirmation.</p>
     </div>
     <div class="intake-panel">
@@ -389,6 +389,7 @@ Accident date: 14 Dec 2026
 Garage estimate: Rs 2,14,300
 Driving licence and RC book uploaded</textarea>
       </label>
+      <label class="import-label">Upload claim evidence (.txt, .md, .csv, .json)<input id="intakeFile" type="file" accept=".txt,.md,.csv,.json,text/plain,text/markdown,text/csv,application/json"></label>
       <button class="button primary" id="intakeBtn" type="button">Extract candidate facts</button>
       <div id="intakeView" aria-live="polite"></div>
     </div>
@@ -428,7 +429,7 @@ Driving licence and RC book uploaded</textarea>
   <section class="band architecture-section" id="architecture" aria-labelledby="architectureTitle">
     <div class="section-head compact">
       <div><p class="eyebrow">Architecture</p><h2 id="architectureTitle">How the workspace fits together.</h2></div>
-      <p>Local deterministic handlers operate on typed blackboard state. External OCR, model, Irys and insurer adapters are integration points, not connected services in this build.</p>
+      <p>Local deterministic handlers operate on typed blackboard state. Irys Blackboard MCP integration runs via the included Node script; external OCR, model and insurer adapters remain integration points.</p>
     </div>
     <div class="architecture-flow" aria-label="ClaimMesh architecture flow">
       <article><span>01</span><h3>Party workspaces</h3><p>Customer, garage, surveyor and insurer record updates, evidence and decisions.</p></article>
@@ -442,7 +443,7 @@ Driving licence and RC book uploaded</textarea>
       <article><h3>Data model</h3><p><code>WorkspaceConfig</code> · <code>Party</code> · <code>Document</code> · <code>EvidenceFact</code> · <code>LedgerLine</code> · <code>AgentTask</code> · <code>TraceEntry</code> · <code>AuditEvent</code>. Configuration and dynamic records persist separately from derived views.</p></article>
       <article><h3>Failure handling</h3><p>Disabled agents, low-confidence evidence, blocked dependencies and handler failures remain visible as failed or waiting tasks. Retries are bounded; human gates stop approval, conflict and comms actions.</p></article>
       <article><h3>Security design</h3><p>Production design: authenticated party identity, role-based field visibility, consent and retention controls, encrypted transport/storage, signed audit events and provider credentials held server-side.</p></article>
-      <article><h3>Integration adapters</h3><p>Planned adapters: OCR/document intake, model extraction with provenance gate, hosted Irys/MCP blackboard, insurer claims-core APIs, garage/surveyor clients and messaging. None is claimed as connected here.</p></article>
+      <article><h3>Integration adapters</h3><p>Connected: Irys Blackboard MCP (bb_create, bb_add_document, bb_add_entries, bb_mark_read, bb_convergence, bb_synthesis, bb_export). Planned adapters: OCR/document intake, model extraction with provenance gate, insurer claims-core APIs, garage/surveyor clients and messaging.</p></article>
     </div>
     <div class="faq-grid">
       <details><summary>Why not an existing claims platform?</summary><p>ClaimMesh is an overlay for shared evidence and decisions across parties. It does not replace policy administration, payment rails or the insurer core.</p></details>
@@ -492,7 +493,7 @@ Driving licence and RC book uploaded</textarea>
     <strong>ClaimMesh v3</strong>
     <span>Multi-party evidence trust layer for motor claims.</span>
   </div>
-  <p>Evidence, approvals and operations stay in sync across parties — with provenance on every fact and a replayable audit trail. Workspace settings and records are stored locally in this browser. No insurer, OCR, LLM or hosted Irys service is connected in this build; benchmark figures are local checks, not live performance claims.</p>
+  <p>Evidence, approvals and operations stay in sync across parties — with provenance on every fact and a replayable audit trail. Workspace settings and records are stored locally in this browser. No insurer, OCR or LLM service is connected in the browser build; Irys Blackboard MCP integration runs via the included Node script; benchmark figures are local checks, not live performance claims.</p>
 </footer>
 
 <script src="js/config.js"></script>

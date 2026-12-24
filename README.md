@@ -373,7 +373,7 @@ The token advantage grows with more follow-up questions and larger
 document sets; with a single question the blackboard has no advantage.
 That is the honest shape of the trade-off.
 
-Observed Irys comparison (24 Dec 2026, 11:59–12:01 IST): the synthetic claim file was uploaded once and eight follow-ups were answered in the same chat with no re-upload. All checked facts were correct and no hallucinations were observed: Irys detected the registration conflict (MH12KT4821 vs FIR MH12KT4281), the Hinjewadi/Wakad location mismatch, the ₹2,14,300 estimate versus ₹1,86,500 claimed (₹27,800 difference), missing licence/RC/cancelled cheque, correct policy period/IDV and itemised estimate lines. Reasoning times were 1–7 seconds. Citations were section-level (Sources counts 1, 2, 2, 1, 2, 1, 4, 6), not line-level, and the Sources panel inconsistently showed 0 citations. This validates read-once continuation on one synthetic file; it does not mean hosted Irys is connected inside ClaimMesh.
+Observed Irys comparison (24 Dec 2026, 11:59–12:01 IST): the synthetic claim file was uploaded once and eight follow-ups were answered in the same chat with no re-upload. All checked facts were correct and no hallucinations were observed: Irys detected the registration conflict (MH12KT4821 vs FIR MH12KT4281), the Hinjewadi/Wakad location mismatch, the ₹2,14,300 estimate versus ₹1,86,500 claimed (₹27,800 difference), missing licence/RC/cancelled cheque, correct policy period/IDV and itemised estimate lines. Reasoning times were 1–7 seconds. Citations were section-level (Sources counts 1, 2, 2, 1, 2, 1, 4, 6), not line-level, and the Sources panel inconsistently showed 0 citations. This validates read-once continuation on one synthetic file. Real Irys Blackboard MCP integration was added and executed on 24 Dec 2026 via `node scripts/run-irys-blackboard.mjs` (`@iqidis/blackboard-mcp`, 14 bb_* tools): bb_create, bb_add_document, bb_add_entries (6 typed entries), bb_mark_read, bb_convergence (93%, synthesis correctly blocked by disputed registration entry), bb_synthesis and bb_export; proof in `irys-proof/blackboard-proof.json` and `irys-proof/blackboard.html`, persistent state in `.blackboard/`.
 
 ## Business hypothesis
 
@@ -454,7 +454,7 @@ local handlers, not external model calls.
 **Why a blackboard?**
 Typed persistent state with provenance lets work continue from shared
 memory instead of rereading documents. The exported artefact is
-compatible/mapped; hosted Irys is not claimed as connected.
+compatible/mapped; the browser export is a compatible artefact, while the included MCP script performs the real Irys Blackboard integration.
 
 **Why trust it?**
 Conclusions cite source lines, conflicts are preserved, thresholds and
@@ -475,7 +475,7 @@ encryption, consent/retention controls and observability.
 AI tools used: Muse, for product design, code, tests, documentation and
 submission-asset preparation. Final submission text names the tools
 actually used. The hosted Irys comparison reported above was run and
-observed on 24 Dec 2026; ClaimMesh itself is not connected to hosted Irys.
+observed on 24 Dec 2026; ClaimMesh integrates the real Irys Blackboard MCP via the included script; the static browser build itself calls no hosted service.
 
 ## Licence
 

@@ -1598,6 +1598,16 @@
       }
     });
 
+    var intakeFile = el("intakeFile");
+    if (intakeFile) intakeFile.addEventListener("change", function () {
+      var file = intakeFile.files && intakeFile.files[0]; if (!file) return;
+      file.text().then(function (text) {
+        el("intakeText").value = text;
+        intakeResult = V3.intakeCandidates(text);
+        intakeResult.candidates.forEach(function (c) { c.confirmed = false; });
+        renderIntake();
+      });
+    });
     el("intakeBtn").addEventListener("click", function () {
       intakeResult = V3.intakeCandidates(el("intakeText").value);
       intakeResult.candidates.forEach(function (c) { c.confirmed = false; });

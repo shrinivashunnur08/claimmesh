@@ -1,0 +1,54 @@
+ClaimMesh synthetic motor claim file CLM-2026-5519
+
+--- Motor Policy Schedule — SafeRoad General Insurance ---
+SAFEROAD GENERAL INSURANCE — MOTOR POLICY SCHEDULE
+Policy No: SRG/MOT/2026/884120
+Insured: Aarav Deshmukh
+Vehicle: Hyundai Creta SX(O) Petrol
+Registration No: MH12KT4821
+Policy period: 01 Apr 2026 to 31 Mar 2027
+Insured Declared Value (IDV): Rs 9,40,000
+Cover: Comprehensive + Zero Depreciation add-on
+Garage network: Cashless at authorised workshops in Pune
+
+--- Motor Claim Intimation Form — CLM-2026-5519 ---
+MOTOR CLAIM INTIMATION
+Claim No: CLM-2026-5519
+Claimant: Aarav Deshmukh
+Vehicle Registration: MH12KT4821
+Date of accident: 14 Dec 2026, approx 9:40 PM
+Place of accident: Hinjewadi Phase 2, Pune
+Description: Rear-ended at a signal; damage to tailgate, rear bumper and right tail lamp.
+Estimated claim amount: Rs 1,86,500
+Workshop chosen: Shree Auto Works, Wakad
+
+--- FIR Extract — Hinjewadi Police Station ---
+FIRST INFORMATION REPORT — EXTRACT
+FIR No: 0417/2026, Hinjewadi Police Station
+Date of incident reported: 15 Dec 2026
+Complainant: Aarav Deshmukh
+Vehicle involved: Hyundai Creta, Registration MH12KT4281
+Place of incident: Wakad bridge service road, Pune
+Narrative: Complainant states his car was struck from behind by an unidentified hatchback which fled the scene.
+
+--- Repair Estimate — Shree Auto Works, Wakad ---
+SHREE AUTO WORKS, WAKAD — REPAIR ESTIMATE
+Estimate No: SAW/EST/2291
+Vehicle: MH12KT4821 (Hyundai Creta)
+Tailgate panel replacement: Rs 68,400
+Rear bumper assembly: Rs 24,900
+Right tail lamp unit: Rs 18,750
+Painting and labour: Rs 41,250
+Wheel alignment + scanning: Rs 6,000
+GST and consumables: Rs 55,000
+Total estimate: Rs 2,14,300
+
+--- Email — Surveyor document request ---
+From: surveyor.pune@saferoad.example
+Subject: CLM-2026-5519 — documents required
+Dear Mr Deshmukh,
+We have received your claim for the accident of 14 Dec 2026 involving vehicle MH12KT4821.
+Before approval we still need: (1) copy of driving licence of the person driving,
+(2) copy of RC book, (3) cancelled cheque for NEFT.
+Please upload these so we can proceed with the survey at Shree Auto Works.
+
