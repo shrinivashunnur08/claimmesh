@@ -373,7 +373,7 @@ The token advantage grows with more follow-up questions and larger
 document sets; with a single question the blackboard has no advantage.
 That is the honest shape of the trade-off.
 
-Irys platform comparison: `[TO FILL only after observed access/results]`.
+Observed Irys comparison (24 Dec 2026, 11:59–12:01 IST): the synthetic claim file was uploaded once and eight follow-ups were answered in the same chat with no re-upload. All checked facts were correct and no hallucinations were observed: Irys detected the registration conflict (MH12KT4821 vs FIR MH12KT4281), the Hinjewadi/Wakad location mismatch, the ₹2,14,300 estimate versus ₹1,86,500 claimed (₹27,800 difference), missing licence/RC/cancelled cheque, correct policy period/IDV and itemised estimate lines. Reasoning times were 1–7 seconds. Citations were section-level (Sources counts 1, 2, 2, 1, 2, 1, 4, 6), not line-level, and the Sources panel inconsistently showed 0 citations. This validates read-once continuation on one synthetic file; it does not mean hosted Irys is connected inside ClaimMesh.
 
 ## Business hypothesis
 
@@ -426,13 +426,13 @@ regulatory advice or payout promises.
   Production use needs authenticated multi-device transport, RBAC,
   consent, retention controls and signed events.
 - Buyer, pricing and ROI remain hypotheses. No traction is claimed.
-- The Irys platform comparison remains `[TO FILL]` pending observed
-  access and results.
+- The Irys comparison above is one synthetic file in one chat; it is not
+  evidence of production accuracy or hosted integration inside ClaimMesh.
 
 ## Roadmap
 
-1. Hosted Irys comparison on the claim-file task, with observed results
-   recorded in the research report.
+1. Larger Irys comparison across multiple claim files and document formats,
+   with line-level citation checks.
 2. Authenticated multi-device sync with server persistence and RBAC
    enforcement.
 3. OCR/document-intake and model-extraction adapters behind the existing
@@ -474,8 +474,8 @@ encryption, consent/retention controls and observability.
 
 AI tools used: Muse, for product design, code, tests, documentation and
 submission-asset preparation. Final submission text names the tools
-actually used and does not claim a hosted Irys comparison unless it has
-been run and observed.
+actually used. The hosted Irys comparison reported above was run and
+observed on 24 Dec 2026; ClaimMesh itself is not connected to hosted Irys.
 
 ## Licence
 

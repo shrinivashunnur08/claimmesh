@@ -6,8 +6,7 @@
 Insights). Companion workspace: ClaimMesh (Challenge 02). Seed records are editable
 workspace data, not live insurer data; measurements are local and reproducible with
 `node tests/run-tests.js`. AI tools used: Muse for design, code, synthetic
-data, tests and drafts. Irys platform comparison: [TO FILL after activating
-7-day access].*
+data, tests and drafts. Irys platform comparison observed 24 Dec 2026; see Section 6.*
 
 ## 1. Problem
 
@@ -119,17 +118,24 @@ presented as Irys or LLM performance.
 - **Automated checks:** **146 passed, 0 failed**, including configuration
   persistence/import/export, recalculation and dynamic record flows.
 
-## 6. Irys platform comparison — [TO FILL]
+## 6. Irys platform comparison — observed
 
-After activating the 7-day Irys access, record observed results only:
+Observed Irys comparison (24 Dec 2026, 11:59–12:01 IST): the synthetic claim file was uploaded once and eight follow-ups were answered in the same chat with no re-upload. All checked facts were correct and no hallucinations were observed: Irys detected the registration conflict (MH12KT4821 vs FIR MH12KT4281), the Hinjewadi/Wakad location mismatch, the ₹2,14,300 estimate versus ₹1,86,500 claimed (₹27,800 difference), missing licence/RC/cancelled cheque, correct policy period/IDV and itemised estimate lines. Reasoning times were 1–7 seconds. Citations were section-level (Sources counts 1, 2, 2, 1, 2, 1, 4, 6), not line-level, and the Sources panel inconsistently showed 0 citations. This validates read-once continuation on one synthetic file; it does not mean hosted Irys is connected inside ClaimMesh.
 
-- Same claim file and follow-up questions in Irys versus another AI tool.
-- Accuracy of contradiction detection and citation quality.
-- Ability to continue from exported blackboard state.
-- Latency, cost/context behaviour and failure modes actually observed.
-- Screenshots or exports that can be included in the final PDF/deck.
+| Check | Observed result |
+|---|---|
+| Upload / continuation | 1 upload; 8 follow-ups, same chat, no re-upload |
+| Registration conflict | Detected MH12KT4821 vs FIR MH12KT4281, including digit reversal |
+| Accident details | 14 Dec 2026, 9:40 pm, Hinjewadi Phase 2; FIR location Wakad bridge service road flagged as mismatch; FIR report date distinguished from accident date |
+| Amounts | Estimate ₹2,14,300 vs claimed ₹1,86,500; ₹27,800 difference computed correctly |
+| Missing documents | Driving licence, RC book and cancelled cheque; surveyor blocking approval |
+| Policy | Accident inside 1 Apr 2026–31 Mar 2027; IDV ₹9,40,000 |
+| Estimate lines | All six lines itemised correctly and summed to total |
+| Citations | Inline markers + section references; Sources counts 1, 2, 2, 1, 2, 1, 4, 6 |
+| Latency | Reasoning 1–7 seconds per question |
+| Failure modes | Email-verification loop before access; Sources panel said 0 citations despite inline citations; citations section-level, not line-level |
 
-`[TO FILL: Irys observations, comparison table, screenshots]`
+Interpretation: Irys proved the read-once/remember/query pattern on this task. ClaimMesh extends that pattern into a multi-party operational workspace: preserved conflicts, human approval, item-wise ledger, SLA/tasks, settlement and audit replay. The comparison is a single synthetic file, so it supports feasibility, not production accuracy.
 
 ## 7. Business read
 
@@ -161,8 +167,8 @@ The defensible finding is modest but useful: persistent structured memory can
 turn a claim file from repeatedly reread documents into shared, auditable
 state. The value is coordination and proof — offline sync, preserved
 disagreement, cited conclusions and replayable decisions — not text
-generation alone. The remaining proof step is the real Irys comparison using
-the provided access.
+generation alone. The observed Irys comparison supports the read-once
+continuation pattern; the next proof step is a multi-file pilot.
 
 ## 10. Pilot and go-to-market hypothesis
 
@@ -191,8 +197,8 @@ ROI result is claimed in this report.
   handlers with thresholds, dependencies, retries and gates; deterministic
   local execution is labelled and no external model call is claimed.
 - **Blackboard/Irys may be novelty.** The value tested is persistent typed
-  state with provenance and continuation, not the label. Hosted Irys
-  comparison remains `[TO FILL after observed access]`.
+  state with provenance and continuation, not the label. The hosted Irys
+  comparison was observed on one synthetic file (Section 6).
 - **Trust and privacy.** Source-line provenance, preserved conflicts, human
   gates and audit replay support review. Production requires identity,
   RBAC, consent, encryption, retention and signed events.

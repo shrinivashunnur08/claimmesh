@@ -17,8 +17,8 @@ target submit 2026-12-31. No draft/edit-after-submit is stated on the forms.
 - **Business:** insurer/TPA overlay wedge; garage/surveyor network effect;
   per-claim pricing hypothesis; 4–6 week pilot with turnaround/touches/
   dispute metrics.
-- **Ask/next:** run hosted Irys comparison, publish optional social proof,
-  submit Challenge 02 then Challenge 01. Repo and live workspace are published.
+- **Ask/next:** publish optional social proof, submit Challenge 02 then
+  Challenge 01. Repo, live workspace and observed Irys comparison are done.
 
 ## Challenge 02 — Build & Contribute (submit first)
 Form: https://hack2skill.com/event/irys_hackathon/dashboard/submissions/6b17c4edf754aeba18a74bf1
@@ -60,11 +60,11 @@ Form: https://hack2skill.com/event/irys_hackathon/dashboard/submissions/6aed817f
 
 > ClaimMesh research — shared evidence state cuts claim coordination work
 
-**Main-finding summary** (887/1024 chars)
+**Main-finding summary** (906/1024 chars)
 
-> Research finding: motor-claim delay is driven less by decision speed than by fragmented evidence across customer, garage, surveyor and insurer. ClaimMesh tests a configurable typed-blackboard workspace where facts carry provenance, conflicts are preserved for human decision, and checklist/ledger/service-target/settlement views recalculate from shared state. Local benchmark (labelled, synthetic): seeded precision 1.000, recall 0.984, provenance 100%; adversarial precision/recall 0.833/0.833; estimated follow-up input 70.5% lower (1,073 vs 3,640 tokens) versus rereading documents. 146/146 local checks pass. Buyer wedge: insurer/TPA overlay; pricing/ROI are hypotheses pending pilot validation. AI tools used: Muse (Ollie) for research, analysis, code and report. Hosted Irys comparison is not claimed; the exported .blackboard artefact is the continuation proof in this submission.
+> Research finding: motor-claim delay is driven less by decision speed than by fragmented evidence across customer, garage, surveyor and insurer. ClaimMesh tests a configurable typed-blackboard workspace where facts carry provenance, conflicts are preserved for human decision, and checklist/ledger/service-target/settlement views recalculate from shared state. Observed Irys comparison (24 Dec 2026): one synthetic claim-file upload, eight follow-ups with no re-upload, all checked facts correct, registration/location conflicts and missing documents detected, section-level citations. Local benchmark (labelled, synthetic): seeded precision 1.000, recall 0.984, provenance 100%; adversarial 0.833/0.833; estimated follow-up input 70.5% lower versus rereading. 146/146 checks pass. Buyer wedge: insurer/TPA overlay; pricing/ROI hypotheses pending pilot. AI tools: Muse (Ollie) for research, code and report.
 
-**Upload:** `submission-assets/claimmesh-challenge01-research.pdf` (127,874 bytes, 10 pages A4)
+**Upload:** `submission-assets/claimmesh-challenge01-research.pdf` (22,941 bytes, 4 pages A4)
 
 **Social post link (optional):** pending Shrinivas choice — LinkedIn, Threads, or draft only
 
@@ -86,7 +86,7 @@ Form: https://hack2skill.com/event/irys_hackathon/dashboard/submissions/6aed817f
 
 ## Final pre-submit checklist (Muse executes)
 - [x] Repo published + live build verified
-- [ ] Hosted Irys comparison run; until then no hosted-Irys claim is made
+- [x] Hosted Irys comparison run and observed results integrated
 - [ ] Collage/PDF/video sizes rechecked ≤5MB; files open correctly
 - [ ] Form values pasted exactly; counts ≤1024; upload filenames confirmed
 - [ ] Challenge 02 submitted first; confirmation screenshot saved
