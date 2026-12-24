@@ -11,14 +11,14 @@ target submit 2026-12-31. No draft/edit-after-submit is stated on the forms.
 - **Insight:** the bottleneck is shared evidence state, not another dashboard.
 - **Product:** configurable workspace — typed blackboard, preserved conflicts,
   source-linked facts, exact item-wise ledger, gated agent queue, audit replay.
-- **Proof:** 144/144 local checks; labelled local benchmark precision 1.000 /
+- **Proof:** 146/146 local checks; labelled local benchmark precision 1.000 /
   recall 0.984 / provenance 100% (seeded), 0.833/0.833 adversarial; estimated
   70.5% lower follow-up input. No traction/integration claimed.
 - **Business:** insurer/TPA overlay wedge; garage/surveyor network effect;
   per-claim pricing hypothesis; 4–6 week pilot with turnaround/touches/
   dispute metrics.
-- **Ask/next:** publish repo + live build, run hosted Irys comparison, submit
-  Challenge 02 then Challenge 01.
+- **Ask/next:** run hosted Irys comparison, publish optional social proof,
+  submit Challenge 02 then Challenge 01. Repo and live workspace are published.
 
 ## Challenge 02 — Build & Contribute (submit first)
 Form: https://hack2skill.com/event/irys_hackathon/dashboard/submissions/6b17c4edf754aeba18a74bf1
@@ -29,25 +29,27 @@ Form: https://hack2skill.com/event/irys_hackathon/dashboard/submissions/6b17c4ed
 
 **Built own vs contributed:** Built my own project
 
-**Repository/project link:** https://github.com/shrinivashunnur08/claimmesh (live workspace: https://claimmesh-six.vercel.app)
+**Repository/project link:** https://github.com/shrinivashunnur08/claimmesh
+
+**Live workspace (put in pitch/README, not repo field):** https://claimmesh-six.vercel.app
 
 **Upload:** `submission-assets/claimmesh-challenge02-collage.png` (845,530 bytes, 2400×2120) — primary. Optional alternate if single-file limit allows choice: `submission-assets/claimmesh-walkthrough.mp4` (397,858 bytes, 1280×720, 19.2s, H.264).
 
 **Contribution summary (names AI tools)** (1002/1024 chars)
 
-> Built my own project: ClaimMesh, a configurable evidence workspace for motor claims. Customer, garage, surveyor and insurer updates sync into one typed blackboard; conflicts are preserved for human decision, every fact cites its source line, and the item-wise approval ledger reconciles exactly. Six configurable local agents (intake, evidence, conflict, approval, settlement, audit/comms) run through a task queue with dependencies, thresholds, retries, human gates and trace. Workspace rules, parties, service targets, thresholds, checklist and settlement assumptions are editable and recalculate readiness, blockers, SLA risk and settlement. Includes evidence graph, role views, escalation chronology, portfolio triage, SHA-256 audit replay and Irys-style .blackboard export/import with bb_* mapping. AI tools used: Muse (Ollie) for research, design, code, tests and submission assets; deterministic local handlers, no external model/insurer/hosted Irys service connected. 144/144 local checks pass.
+> Built my own project: ClaimMesh, a configurable evidence workspace for motor claims. Customer, garage, surveyor and insurer updates sync into one typed blackboard; conflicts are preserved for human decision, every fact cites its source line, and the item-wise approval ledger reconciles exactly. Six configurable local agents (intake, evidence, conflict, approval, settlement, audit/comms) run through a task queue with dependencies, thresholds, retries, human gates and trace. Workspace rules, parties, service targets, thresholds, checklist and settlement assumptions are editable and recalculate readiness, blockers, SLA risk and settlement. Includes evidence graph, role views, escalation chronology, portfolio triage, SHA-256 audit replay and Irys-style .blackboard export/import with bb_* mapping. AI tools used: Muse (Ollie) for research, design, code, tests and submission assets; deterministic local handlers, no external model/insurer/hosted Irys service connected. 146/146 local checks pass.
 
 **Pull-request link:** leave blank (own project).
 
-**Social post link (optional):** [TO FILL only if post approved/published]
+**Social post link (optional):** pending Shrinivas choice — LinkedIn, Threads, or draft only
 
 **Coolest thing (optional)** (260/1024 chars)
 
 > The blackboard became the product: typed state with provenance lets six gated agents, four parties and an exact approval ledger work from one synced claim truth instead of rereading documents — and the whole state exports as an Irys-style .blackboard artefact.
 
-**Elevator pitch (optional)** (276/1024 chars)
+**Elevator pitch (optional)** (315/1024 chars)
 
-> Motor claims stall because four parties hold four versions of the truth. ClaimMesh syncs their evidence into one configurable workspace: conflicts preserved, sources cited, approvals itemised, agents gated, audit replayable. An overlay for insurers/TPAs — no core replacement.
+> Motor claims stall because four parties hold four versions of the truth. ClaimMesh syncs their evidence into one configurable workspace: conflicts preserved, sources cited, approvals itemised, agents gated, audit replayable. An overlay for insurers/TPAs — no core replacement. Live: https://claimmesh-six.vercel.app
 
 **Challenges dropdown:** leave unselected (only placeholder option exists).
 
@@ -58,33 +60,33 @@ Form: https://hack2skill.com/event/irys_hackathon/dashboard/submissions/6aed817f
 
 > ClaimMesh research — shared evidence state cuts claim coordination work
 
-**Main-finding summary** (839/1024 chars)
+**Main-finding summary** (887/1024 chars)
 
-> Research finding: motor-claim delay is driven less by decision speed than by fragmented evidence across customer, garage, surveyor and insurer. ClaimMesh tests a configurable typed-blackboard workspace where facts carry provenance, conflicts are preserved for human decision, and checklist/ledger/service-target/settlement views recalculate from shared state. Local benchmark (labelled, synthetic): seeded precision 1.000, recall 0.984, provenance 100%; adversarial precision/recall 0.833/0.833; estimated follow-up input 70.5% lower (1,073 vs 3,640 tokens) versus rereading documents. 144/144 local checks pass. Buyer wedge: insurer/TPA overlay; pricing/ROI are hypotheses pending pilot validation. AI tools used: Muse (Ollie) for research, analysis, code and report. Hosted Irys comparison: [TO FILL after observed access — not claimed].
+> Research finding: motor-claim delay is driven less by decision speed than by fragmented evidence across customer, garage, surveyor and insurer. ClaimMesh tests a configurable typed-blackboard workspace where facts carry provenance, conflicts are preserved for human decision, and checklist/ledger/service-target/settlement views recalculate from shared state. Local benchmark (labelled, synthetic): seeded precision 1.000, recall 0.984, provenance 100%; adversarial precision/recall 0.833/0.833; estimated follow-up input 70.5% lower (1,073 vs 3,640 tokens) versus rereading documents. 146/146 local checks pass. Buyer wedge: insurer/TPA overlay; pricing/ROI are hypotheses pending pilot validation. AI tools used: Muse (Ollie) for research, analysis, code and report. Hosted Irys comparison is not claimed; the exported .blackboard artefact is the continuation proof in this submission.
 
 **Upload:** `submission-assets/claimmesh-challenge01-research.pdf` (127,874 bytes, 10 pages A4)
 
-**Social post link (optional):** [TO FILL only if post approved/published]
+**Social post link (optional):** pending Shrinivas choice — LinkedIn, Threads, or draft only
 
 **Coolest thing (optional)** (260/1024 chars)
 
 > The blackboard became the product: typed state with provenance lets six gated agents, four parties and an exact approval ledger work from one synced claim truth instead of rereading documents — and the whole state exports as an Irys-style .blackboard artefact.
 
-**Elevator pitch (optional)** (276/1024 chars)
+**Elevator pitch (optional)** (315/1024 chars)
 
-> Motor claims stall because four parties hold four versions of the truth. ClaimMesh syncs their evidence into one configurable workspace: conflicts preserved, sources cited, approvals itemised, agents gated, audit replayable. An overlay for insurers/TPAs — no core replacement.
+> Motor claims stall because four parties hold four versions of the truth. ClaimMesh syncs their evidence into one configurable workspace: conflicts preserved, sources cited, approvals itemised, agents gated, audit replayable. An overlay for insurers/TPAs — no core replacement. Live: https://claimmesh-six.vercel.app
 
 **Challenges dropdown:** leave unselected.
 
 ## Optional social draft
-**Draft** (218/1024 chars)
+**Draft** (225/1024 chars)
 
 > Built ClaimMesh for #IrysProveAndBuild — one claim, four parties, one synced truth. Configurable evidence workspace, gated agent queue, exact approval ledger and audit replay for motor claims. https://claimmesh-six.vercel.app
 
 
 ## Final pre-submit checklist (Muse executes)
-- [ ] Repo published + live build verified; placeholders replaced everywhere
-- [ ] Hosted Irys comparison run or placeholder retained honestly
+- [x] Repo published + live build verified
+- [ ] Hosted Irys comparison run; until then no hosted-Irys claim is made
 - [ ] Collage/PDF/video sizes rechecked ≤5MB; files open correctly
 - [ ] Form values pasted exactly; counts ≤1024; upload filenames confirmed
 - [ ] Challenge 02 submitted first; confirmation screenshot saved
@@ -92,7 +94,6 @@ Form: https://hack2skill.com/event/irys_hackathon/dashboard/submissions/6aed817f
 - [ ] No demo/offline/hype wording; metrics labelled local benchmark
 
 ## Blockers needing one-tap approval / account access
-1. GitHub repo creation/push + GitHub Pages (or Vercel) deployment.
-2. Optional social post publication.
-3. Irys 7-day access activation for observed comparison.
-4. Final Hack2Skill submission (Challenge 02, then Challenge 01).
+1. Optional social post publication (LinkedIn / Threads / draft only).
+2. Irys 7-day access activation for observed comparison.
+3. Final Hack2Skill submission (Challenge 02, then Challenge 01).

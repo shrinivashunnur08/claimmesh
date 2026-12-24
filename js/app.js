@@ -1191,10 +1191,10 @@
       setSupplementaryApproved(true);
       saveState();
       var settlement = settlementDerived();
-      var ledger = ledger();
+      var ledgerData = ledger();
       title = "Step 5 · Operations catch up";
       caption = "Documents and accident-date tasks are complete. The item-wise ledger now approves " +
-        inr(ledger.approvedTotal) + " of " + inr(ledger.garageTotal) + " with reasons per line, and the settlement " +
+        inr(ledgerData.approvedTotal) + " of " + inr(ledgerData.garageTotal) + " with reasons per line, and the settlement " +
         "range is " + settlement.rangeLabel + " (surveyor cap applied). Remaining blockers: " +
         (settlement.blockers.join("; ") || "none") + ".";
       target = "ledger";

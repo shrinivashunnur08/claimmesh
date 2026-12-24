@@ -43,9 +43,10 @@ systems, not a replacement claims core.
 ## 3. Workspace: ClaimMesh
 
 Five synthetic documents — policy, claim form, FIR, garage estimate and
-surveyor email — are read once into 19 source-linked facts. Nine agents
-subscribe to typed events: intake, coverage, evidence, red-team, fraud
-signals, SLA, settlement, communications and arbiter. A verifier gate blocks
+surveyor email — are read once into 19 source-linked facts. Six configurable orchestration agents
+subscribe to typed events: intake, evidence, conflict, approval,
+settlement and audit/comms, with specialist extraction roles feeding the
+same blackboard. A verifier gate blocks
 conclusions without valid blackboard citations.
 
 The hero workflow queues four offline updates from garage, surveyor and
@@ -115,7 +116,7 @@ presented as Irys or LLM performance.
   reread tokens over eight follow-ups — **70.5% fewer**. There is no token
   advantage for a single question; benefit compounds with file size and
   follow-up count.
-- **Automated checks:** **144 passed, 0 failed**, including configuration
+- **Automated checks:** **146 passed, 0 failed**, including configuration
   persistence/import/export, recalculation and dynamic record flows.
 
 ## 6. Irys platform comparison — [TO FILL]

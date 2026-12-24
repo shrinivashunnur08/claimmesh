@@ -476,6 +476,10 @@ check("agents: dynamic persistence preserves queue and trace",
 check("agents: architecture mapping is honest about hosted services",
   /no hosted MCP server is called/.test(Workspace.deriveAgentOps(retryRun.state, strictConfig).architecture.mcp));
 
+const appSource = require("fs").readFileSync(__dirname + "/../js/app.js", "utf8");
+check("guided walkthrough: no ledger shadowing crash", !/var ledger = ledger\(\);/.test(appSource) && /var ledgerData = ledger\(\);/.test(appSource));
+check("guided walkthrough: all seven steps present", [1,2,3,4,5,6].every(n => appSource.includes("guidedStep === " + n)) && appSource.includes("Step 7"));
+
 console.log("\nV3 hero workflow snapshot:");
 console.log(JSON.stringify(hero, null, 2));
 console.log("\nAdversarial evaluation snapshot:");

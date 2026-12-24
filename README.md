@@ -11,7 +11,7 @@ source-linked evidence, preserved disagreement, item-wise approvals,
 service targets, settlement estimates and a replayable audit trail.
 
 [![Live workspace](https://img.shields.io/badge/live-workspace-1a1a2e?style=flat-square)](https://claimmesh-six.vercel.app)
-[![Tests](https://img.shields.io/badge/tests-144%20passing-2e7d32?style=flat-square)](#evaluation)
+[![Tests](https://img.shields.io/badge/tests-146%20passing-2e7d32?style=flat-square)](#evaluation)
 [![Licence](https://img.shields.io/badge/licence-MIT-8a6d3b?style=flat-square)](LICENSE)
 [![Build](https://img.shields.io/badge/build-none%20required-555555?style=flat-square)](#getting-started)
 
@@ -221,7 +221,7 @@ node tests/run-tests.js
 for f in js/*.js; do node --check "$f"; done
 ```
 
-Latest local result: **144 passed, 0 failed**.
+Latest local result: **146 passed, 0 failed**.
 
 ## Configuration
 
@@ -348,9 +348,9 @@ js/claim-core.js      Seed documents, extraction, blackboard, Q&A
 js/mesh-core.js       Sync clocks, conflicts, agents, tasks, audit
 js/v3-core.js         Roles, custody, blackboard artefact, benchmarks
 js/app.js             Browser rendering, persistence, interactions
-tests/run-tests.js    Node verification harness (144 checks)
+tests/run-tests.js    Node verification harness (146 checks)
 readme-assets/        README screenshots
-submission-assets/    Prepared Hack2Skill upload assets
+readme-assets/        README screenshots (submission uploads prepared locally)
 RESEARCH_REPORT.md    Challenge 01 research and benchmark report
 SUBMISSION.md         Hack2Skill submission pack
 DEPLOY.md             Deployment runbook
@@ -363,7 +363,7 @@ All figures below are local measurements on seed/synthetic data, rerun by
 
 | Check | Result |
 | --- | --- |
-| Automated test suite | **144 passed, 0 failed** |
+| Automated test suite | **146 passed, 0 failed** |
 | Hero workflow | 4 queued party updates merged, 1 conflict preserved and human-approved, ledger reconciled, audit chain verified |
 | Seeded contradiction cases (40) | Precision **1.000**, recall **0.984**, provenance coverage **100%**, merge convergence verified |
 | Adversarial traps (10, hand-labelled) | Precision **0.833**, recall **0.833**, including false-positive and false-negative examples |
