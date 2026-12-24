@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ClaimMesh — One claim. Four parties. One synced truth.</title>
+<meta name="description" content="ClaimMesh is the multi-party evidence trust layer for motor claims. " />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#command">Skip to command centre</a>
+<header class="topbar">
+  <a class="brand" href="#command" aria-label="ClaimMesh home">
+    <svg class="monogram" viewBox="0 0 48 48" role="img" aria-label="ClaimMesh monogram">
+      <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M13 15 L24 24 L35 15 M13 33 L24 24 L35 33 M24 8 V40" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="24" cy="24" r="3.2" fill="currentColor"/>
+    </svg>
+    <span><strong>ClaimMesh</strong><small id="workspaceLabel">Motor Claims Workspace</small></span>
+  </a>
+  <nav class="topnav" aria-label="Primary">
+    <a href="#command">Command</a><a href="#sync">Sync</a><a href="#evidence">Evidence</a>
+    <a href="#ledger">Ledger</a><a href="#workspace">Workspace</a><a href="#irys">Blackboard</a><a href="#eval">Benchmark</a>
+  </nav>
+  <div class="top-actions">
+    <span class="claim-id" id="claimIdLabel">CLM-2026-5519</span>
+    <button class="button ghost" id="resetBtn" type="button">Reset</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="command" aria-labelledby="heroTitle">
+    <div class="hero-copy">
+      <p class="eyebrow">Evidence trust layer · Motor claims workspace</p>
+      <h1 id="heroTitle">One claim.<br />Four parties.<br /><em>One synced truth.</em></h1>
+      <p class="lede">A shared claim workspace for customer, garage, surveyor and insurer. Evidence, approvals, service targets and decisions stay connected, with provenance on every material fact.</p>
+      <div class="hero-actions">
+        <button class="button primary" id="guidedBtn" type="button">Start guided walkthrough</button>
+        <button class="button" id="scenarioBtn" type="button">Sync party updates</button>
+        <button class="button ghost" id="gateBtn" type="button">Test provenance gate</button>
+      </div>
+      <p class="honesty">One workspace for customer, garage, surveyor and insurer — evidence, approvals, operations and audit in sync.</p>
+      <div class="guided" id="guidedBox" aria-live="polite">
+        <span class="guided-kicker">Guided walkthrough</span>
+        <strong id="guidedTitle">Ready when you are.</strong>
+        <p id="guidedCaption">Start the walkthrough: party updates queue, merge into the twin, surface a conflict for human approval, then replay the audit trail.</p>
+        <div class="guided-controls">
+          <button class="button small" id="guidedNextBtn" type="button" disabled>Next step</button>
+          <span id="guidedProgress">Step 0 of 7</span>
+        </div>
+      </div>
+    </div>
+
+    <aside class="command-panel" aria-label="Claim command centre">
+      <div class="panel-head">
+        <span>Command centre</span><span class="live-dot" id="syncStatus">All parties online</span>
+      </div>
+      <div class="readiness-row">
+        <div>
+          <span class="metric-label">Settlement readiness</span>
+          <strong class="readiness" id="readinessValue">—</strong>
+        </div>
+        <div class="readiness-track" aria-hidden="true"><i id="readinessBar"></i></div>
+      </div>
+      <dl class="command-metrics">
+        <div><dt>Open blockers</dt><dd id="blockerValue">—</dd></div>
+        <div><dt>SLA risk</dt><dd id="slaRiskValue">—</dd></div>
+        <div><dt>Settlement range</dt><dd id="settlementValue">—</dd></div>
+        <div><dt>Evidence facts</dt><dd id="factValue">—</dd></div>
+      </dl>
+      <div class="mesh-wrap" aria-label="Animated four-party sync mesh">
+        <svg class="mesh" viewBox="0 0 520 330" role="img" aria-label="Customer, garage, surveyor and insurer syncing to one claim twin">
+          <defs>
+            <path id="pathCustomer" d="M112 72 C190 92 214 124 260 165"/>
+            <path id="pathGarage" d="M408 72 C330 92 306 124 260 165"/>
+            <path id="pathSurveyor" d="M112 258 C190 238 214 206 260 165"/>
+            <path id="pathInsurer" d="M408 258 C330 238 306 206 260 165"/>
+          </defs>
+          <g class="mesh-lines">
+            <use href="#pathCustomer"/><use href="#pathGarage"/><use href="#pathSurveyor"/><use href="#pathInsurer"/>
+          </g>
+          <g class="packets" id="packetLayer">
+            <circle r="5"><animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#pathCustomer"/></animateMotion></circle>
+            <circle r="5"><animateMotion dur="4.1s" repeatCount="indefinite"><mpath href="#pathGarage"/></animateMotion></circle>
+            <circle r="5"><animateMotion dur="3.8s" repeatCount="indefinite"><mpath href="#pathSurveyor"/></animateMotion></circle>
+            <circle r="5"><animateMotion dur="4.4s" repeatCount="indefinite"><mpath href="#pathInsurer"/></animateMotion></circle>
+          </g>
+          <g class="mesh-node" data-party-node="customer" transform="translate(112 72)"><circle r="38"/><text y="-3">Customer</text><text class="node-state" y="15">online</text></g>
+          <g class="mesh-node" data-party-node="garage" transform="translate(408 72)"><circle r="38"/><text y="-3">Garage</text><text class="node-state" y="15">online</text></g>
+          <g class="mesh-node" data-party-node="surveyor" transform="translate(112 258)"><circle r="38"/><text y="-3">Surveyor</text><text class="node-state" y="15">online</text></g>
+          <g class="mesh-node" data-party-node="insurer" transform="translate(408 258)"><circle r="38"/><text y="-3">Insurer</text><text class="node-state" y="15">online</text></g>
+          <g class="twin-node" transform="translate(260 165)"><circle r="56"/><text y="-8">Claim Twin</text><text class="node-state" y="12">blackboard · audit</text></g>
+        </svg>
+      </div>
+      <div class="role-switch" role="tablist" aria-label="Role switcher" id="roleSwitch"></div>
+      <div class="role-card" id="roleCard" aria-live="polite"></div>
+    </aside>
+  </section>
+
+  <section class="portfolio" aria-labelledby="portfolioTitle">
+    <div class="section-head compact">
+      <div><p class="eyebrow">Portfolio triage</p><h2 id="portfolioTitle">Act today, not eventually.</h2></div>
+      <p>Claims ranked by SLA pressure, blockers and amount at stake. Open the priority claim to work the full evidence twin.</p>
+    </div>
+    <div class="portfolio-strip" id="portfolioStrip"></div>
+  </section>
+
+  <section class="split" id="sync" aria-labelledby="syncTitle">
+    <div class="section-head">
+      <p class="eyebrow">Party updates</p>
+      <h2 id="syncTitle">Updates merge.<br />Evidence stays on record.</h2>
+      <p>Each party can record updates from its own workspace. When values differ, ClaimMesh preserves the candidates and routes the decision according to the configured conflict policy.</p>
+      <div class="inline-actions">
+        <button class="button primary" id="syncAllBtn" type="button">Sync all queues</button>
+        <button class="button" id="queueDemoBtn" type="button">Queue party updates</button>
+      </div>
+    </div>
+    <div>
+      <div class="party-grid" id="partyGrid"></div>
+      <div class="conflict-panel">
+        <div class="panel-head"><span>Conflict court</span><span id="conflictMeta">No open conflicts</span></div>
+        <div id="conflictView"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="agentsTitle">
+    <div class="section-head compact">
+      <div><p class="eyebrow">Agent orchestration</p><h2 id="agentsTitle">Specialists wake only when evidence moves.</h2></div>
+      <p>Deterministic local agents work from typed blackboard state, explicit thresholds and human gates. No external model is called in this build.</p>
+    </div>
+    <div class="agent-layout">
+      <div class="agent-grid" id="agentGrid"></div>
+      <div class="stream-panel">
+        <div class="panel-head"><span>Event stream</span><span id="streamMeta"></span></div>
+        <div class="stream" id="streamView" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="agent-ops" id="agentOps">
+      <div class="section-head compact">
+        <div><p class="eyebrow">Agent operations</p><h3>Registry, queue and trace.</h3></div>
+        <p>Configure each agent, run ready tasks, approve gates and retry failures. MCP/A2A mappings describe the interface shape; no hosted agent service is connected.</p>
+      </div>
+      <div class="agent-ops-actions">
+        <button class="button primary" id="enqueueAgentsBtn" type="button">Queue agent run</button>
+        <button class="button" id="runAgentsBtn" type="button">Run ready tasks</button>
+        <span class="small-note" id="agentOpsStatus" aria-live="polite"></span>
+      </div>
+      <div id="agentRegistry"></div>
+      <div class="agent-ops-grid">
+        <article class="ops-panel"><div class="panel-head"><span>Task queue</span><span id="agentQueueMeta"></span></div><div id="agentQueue"></div></article>
+        <article class="ops-panel"><div class="panel-head"><span>Trace</span><span>Local state machine</span></div><div id="agentTrace"></div></article>
+      </div>
+      <p class="small-note" id="agentArchitecture"></p>
+    </div>
+  </section>
+
+  <section class="split evidence-section" id="evidence" aria-labelledby="evidenceTitle">
+    <div>
+      <div class="section-head">
+        <p class="eyebrow">Evidence graph</p>
+        <h2 id="evidenceTitle">Every conclusion can show its source.</h2>
+        <p>Select a fact node to inspect document, exact line, extracting agent and confidence. Contradictions remain visible instead of being averaged away.</p>
+      </div>
+      <div class="graph-panel">
+        <svg id="evidenceGraph" viewBox="0 0 760 500" role="img" aria-label="Evidence graph with supports and contradicts links"></svg>
+        <div class="legend"><span><i class="supports"></i>Supports</span><span><i class="contradicts"></i>Contradicts</span><span>Select a node for provenance</span></div>
+      </div>
+    </div>
+    <aside class="drawer" aria-label="Provenance drawer">
+      <div class="panel-head"><span>Provenance drawer</span><span id="factMeta"></span></div>
+      <div id="factDetail"></div>
+      <h3>Claim-blocking issues</h3>
+      <div id="issuesView"></div>
+      <h3>Fraud triage signals</h3>
+      <div id="fraudView"></div>
+    </aside>
+  </section>
+
+  <section class="band" aria-labelledby="completeTitle">
+    <div class="section-head compact">
+      <div><p class="eyebrow">First 24 hours</p><h2 id="completeTitle">Who blocks whom — made explicit.</h2></div>
+      <div class="lang-toggle" role="group" aria-label="Draft language">
+        <button class="button small active" id="langEnBtn" type="button">English</button>
+        <button class="button small" id="langHiBtn" type="button">Hindi</button>
+      </div>
+    </div>
+    <div class="completeness-layout">
+      <div id="completenessView"></div>
+      <aside class="draft-panel">
+        <div class="panel-head"><span>WhatsApp-ready draft</span><span>Not sent</span></div>
+        <p id="whatsappDraft"></p>
+        <button class="button" id="copyDraftBtn" type="button">Copy draft</button>
+        <p class="small-note" id="copyDraftStatus" aria-live="polite"></p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="split" id="ledger" aria-labelledby="ledgerTitle">
+    <div class="section-head">
+      <p class="eyebrow">Item-wise approval ledger</p>
+      <h2 id="ledgerTitle">Item-wise estimate and approval ledger.</h2>
+      <p>Each garage line is approved, reduced or rejected with a reason and policy-clause reference. Totals reconcile exactly; the customer is not asked to trust a single unexplained number.</p>
+      <label class="switch-row"><input type="checkbox" id="supplementaryToggle" /> Supplementary evidence approved</label>
+    </div>
+    <div class="ledger-panel">
+      <div id="ledgerView"></div>
+      <p class="ledger-total" id="ledgerTotal"></p>
+    </div>
+  </section>
+
+  <section class="operations" aria-labelledby="opsTitle">
+    <div class="section-head compact">
+      <div><p class="eyebrow">Operations</p><h2 id="opsTitle">SLA, next actions and settlement move together.</h2></div>
+      <p>SLA milestones are configurable per insurer workflow; settlement figures are estimates for approval planning.</p>
+    </div>
+    <div class="ops-grid">
+      <article class="ops-panel">
+        <div class="panel-head"><span>SLA clock</span><span id="simTimeOut"></span></div>
+        <label class="range-label">Hours since intimation
+          <input type="range" id="simTimeSlider" min="0" max="336" value="26" />
+        </label>
+        <div id="slaView"></div>
+        <p class="small-note" id="slaNote"></p>
+      </article>
+      <article class="ops-panel wide">
+        <div class="panel-head"><span>Next-best-action graph</span><span id="tasksMeta"></span></div>
+        <div class="task-grid" id="taskView"></div>
+      </article>
+      <article class="ops-panel">
+        <div class="panel-head"><span>Settlement studio</span><span>Estimate</span></div>
+        <div id="settlementView"></div>
+        <div class="toggle-grid" id="settlementToggles"></div>
+        <label class="range-label">Depreciation <output id="depOut"></output><input type="range" id="depSlider" min="0" max="40" value="0" /></label>
+        <label class="range-label">Deductible <output id="dedOut"></output><input type="range" id="dedSlider" min="0" max="5000" step="500" value="1000" /></label>
+        <label class="range-label">Salvage <output id="salOut"></output><input type="range" id="salSlider" min="0" max="10000" step="500" value="3500" /></label>
+      </article>
+    </div>
+  </section>
+
+
+  <section class="band workspace-section" id="workspace" aria-labelledby="workspaceTitle">
+    <div class="section-head compact">
+      <div><p class="eyebrow">Workspace configuration</p><h2 id="workspaceTitle">Configure the operating rules.</h2></div>
+      <p>Changes recalculate the command centre, checklist, ledger, service targets, settlement estimate and portfolio ranking. Settings persist in this browser and can be exported as JSON.</p>
+    </div>
+    <form id="configForm" class="config-form">
+      <fieldset><legend>Workspace</legend>
+        <label>Workspace name<input id="cfgWorkspaceName" type="text" /></label>
+        <label>Organisation<input id="cfgOrganisationName" type="text" /></label>
+        <label>Currency<input id="cfgCurrency" type="text" maxlength="3" /></label>
+        <label>Locale<input id="cfgLocale" type="text" /></label>
+        <label>Claim ID<input id="cfgClaimId" type="text" /></label>
+        <label>Claim type<input id="cfgClaimType" type="text" /></label>
+        <label>Vehicle / asset<input id="cfgVehicle" type="text" /></label>
+        <label>Notification language<select id="cfgLanguage"><option value="en">English</option><option value="hi">Hindi</option></select></label>
+      </fieldset>
+      <fieldset><legend>Parties</legend><div id="cfgParties" class="config-stack"></div></fieldset>
+      <fieldset><legend>Service targets (hours)</legend>
+        <label>Surveyor allotment<input id="cfgSlaAllotment" type="number" min="1" /></label>
+        <label>Survey report<input id="cfgSlaSurvey" type="number" min="1" /></label>
+        <label>Decision<input id="cfgSlaDecision" type="number" min="1" /></label>
+        <label>Payment<input id="cfgSlaPayment" type="number" min="1" /></label>
+        <label>Warning window %<input id="cfgSlaWarning" type="number" min="1" max="90" /></label>
+      </fieldset>
+      <fieldset><legend>Approvals &amp; settlement</legend>
+        <label>Auto-approve below<input id="cfgAutoApprove" type="number" min="0" /></label>
+        <label>Manager approval above<input id="cfgManagerApproval" type="number" min="0" /></label>
+        <label>Evidence confidence threshold<input id="cfgConfidence" type="number" min="0" max="1" step="0.01" /></label>
+        <label>Depreciation %<input id="cfgDepreciation" type="number" min="0" max="90" step="0.1" /></label>
+        <label>Excess / deductible<input id="cfgExcess" type="number" min="0" /></label>
+        <label>Salvage<input id="cfgSalvage" type="number" min="0" /></label>
+        <label>Range low factor<input id="cfgRangeLow" type="number" min="0.5" max="1" step="0.01" /></label>
+        <label>Conflict policy<select id="cfgConflictPolicy">
+          <option value="preserve-and-human-approve">Preserve + human approval</option>
+          <option value="preserve-and-propose">Preserve + proposal</option>
+          <option value="authority-proposal">Authority proposal</option>
+        </select></label>
+      </fieldset>
+      <fieldset class="config-wide"><legend>Required documents</legend>
+        <p class="small-note">One per line: <code>id | label | owner | blocks</code>. Owners and blocks use customer, garage, surveyor or insurer.</p>
+        <textarea id="cfgDocuments" rows="9" spellcheck="false"></textarea>
+      </fieldset>
+      <div class="config-actions">
+        <button class="button primary" type="submit">Apply configuration</button>
+        <button class="button" id="exportConfigBtn" type="button">Download config JSON</button>
+        <button class="button" id="resetConfigBtn" type="button">Reset defaults</button>
+        <span class="small-note" id="configStatus" aria-live="polite"></span>
+      </div>
+      <label class="config-wide">Import configuration JSON
+        <textarea id="configImport" rows="5" spellcheck="false" placeholder="Paste exported ClaimMesh configuration JSON"></textarea>
+      </label>
+      <div class="config-actions"><button class="button" id="importConfigBtn" type="button">Import configuration</button></div>
+    </form>
+
+    <div class="section-head compact dynamic-head">
+      <div><p class="eyebrow">Live workspace records</p><h2>Add and decide, in place.</h2></div>
+      <p>Party updates, evidence, estimate lines and approval decisions write to the audit trail and recalculate dependent views immediately.</p>
+    </div>
+    <div class="dynamic-grid">
+      <form class="dynamic-card" id="partyUpdateForm">
+        <h3>Party update</h3>
+        <label>Party<select id="updateParty"></select></label>
+        <label>Field<select id="updateField">
+          <option value="repair_status">Repair status</option><option value="estimate_amount">Estimate amount</option>
+          <option value="approved_amount">Approved amount</option><option value="documents_received">Documents received</option>
+          <option value="accident_date">Accident date</option><option value="vehicle_reg">Vehicle registration</option>
+        </select></label>
+        <label>Value<input id="updateValue" type="text" required placeholder="Repair started; parts received" /></label>
+        <label>Summary<input id="updateSummary" type="text" placeholder="Optional audit summary" /></label>
+        <button class="button primary" type="submit">Record update</button>
+      </form>
+      <form class="dynamic-card" id="evidenceForm">
+        <h3>Evidence item</h3>
+        <label>Title<input id="evidenceItemTitle" type="text" required placeholder="Supplementary inspection note" /></label>
+        <label>Source party<select id="evidenceParty"></select></label>
+        <label>Field<input id="evidenceField" type="text" value="evidence_note" /></label>
+        <label>Value<input id="evidenceValue" type="text" required placeholder="Impact mark verified" /></label>
+        <label>Source line<textarea id="evidenceSource" rows="3" required placeholder="Exact line from the source record"></textarea></label>
+        <label>Confidence<input id="evidenceConfidence" type="number" min="0" max="1" step="0.01" value="0.92" /></label>
+        <button class="button primary" type="submit">Add evidence</button>
+      </form>
+      <form class="dynamic-card" id="estimateLineForm">
+        <h3>Estimate line</h3>
+        <label>Part / labour<input id="linePart" type="text" required placeholder="Inner panel repair" /></label>
+        <label>Garage amount<input id="lineGarage" type="number" min="0" required /></label>
+        <label>Status<select id="lineStatus"><option value="pending">Pending</option><option value="approved">Approved</option><option value="reduced">Reduced</option><option value="rejected">Rejected</option></select></label>
+        <label>Approved amount<input id="lineApproved" type="number" min="0" value="0" /></label>
+        <label>Reason<input id="lineReason" type="text" placeholder="Assessment note" /></label>
+        <label>Clause<input id="lineClause" type="text" placeholder="Policy clause / basis" /></label>
+        <button class="button primary" type="submit">Add estimate line</button>
+      </form>
+      <form class="dynamic-card" id="approvalForm">
+        <h3>Approval decision</h3>
+        <label>Estimate line<select id="approvalLine"></select></label>
+        <label>Decision<select id="approvalStatus"><option value="approved">Approved</option><option value="reduced">Reduced</option><option value="rejected">Rejected</option><option value="pending">Pending</option></select></label>
+        <label>Approved amount<input id="approvalAmount" type="number" min="0" /></label>
+        <label>Reason<input id="approvalReason" type="text" placeholder="Reason shown in ledger" /></label>
+        <label>Clause<input id="approvalClause" type="text" placeholder="Policy clause / basis" /></label>
+        <button class="button primary" type="submit">Record decision</button>
+      </form>
+    </div>
+    <p class="small-note" id="dynamicStatus" aria-live="polite"></p>
+  </section>
+
+  <section class="split" id="irys" aria-labelledby="irysTitle">
+    <div class="section-head">
+      <p class="eyebrow">Irys Stateful Swarms alignment</p>
+      <h2 id="irysTitle">A blackboard another agent can continue.</h2>
+      <p>ClaimMesh exports an Irys-style compatible <code>.blackboard</code> JSON artefact with typed entries, signals, documents, convergence and synthesis, mapped to <code>bb_*</code> tool concepts. This is a local compatible artefact — not a claim of hosted Irys integration.</p>
+      <div class="inline-actions">
+        <button class="button primary" id="downloadBlackboardBtn" type="button">Download .blackboard JSON</button>
+        <button class="button" id="copyBlackboardBtn" type="button">Copy artefact</button>
+        <button class="button" id="importSampleBtn" type="button">Import sample &amp; continue</button>
+      </div>
+      <label class="import-label">Import blackboard JSON
+        <textarea id="blackboardImport" rows="5" placeholder="Paste a ClaimMesh blackboard artefact here"></textarea>
+      </label>
+      <button class="button" id="importBlackboardBtn" type="button">Validate import</button>
+      <p class="small-note" id="blackboardStatus" aria-live="polite"></p>
+    </div>
+    <div class="blackboard-panel">
+      <div class="panel-head"><span>Blackboard state</span><span id="blackboardMeta"></span></div>
+      <div id="blackboardSummary"></div>
+      <h3>Tool mapping</h3>
+      <div class="tool-map" id="toolMap"></div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="trustTitle">
+    <div class="section-head compact">
+      <div><p class="eyebrow">Evidence trust</p><h2 id="trustTitle">Chain of custody, not just extraction.</h2></div>
+      <p>Source party, version, hash, metadata and authenticity triage travel with each document. Signals support triage and human verification before any decision.</p>
+    </div>
+    <div class="custody-grid" id="custodyView"></div>
+  </section>
+
+  <section class="split" aria-labelledby="intakeTitle">
+    <div class="section-head">
+      <p class="eyebrow">Document intake</p>
+      <h2 id="intakeTitle">Paste evidence. Confirm before it becomes truth.</h2>
+      <p>Candidate facts carry line-level provenance and remain outside the twin until a human confirms them. Nothing enters the claim twin without human confirmation.</p>
+    </div>
+    <div class="intake-panel">
+      <label class="import-label">Evidence text
+        <textarea id="intakeText" rows="7">Vehicle Registration: MH12KT4821
+Accident date: 14 Dec 2026
+Garage estimate: Rs 2,14,300
+Driving licence and RC book uploaded</textarea>
+      </label>
+      <button class="button primary" id="intakeBtn" type="button">Extract candidate facts</button>
+      <div id="intakeView" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="split" id="audit" aria-labelledby="auditTitle">
+    <div class="section-head">
+      <p class="eyebrow">Audit &amp; escalation</p>
+      <h2 id="auditTitle">Replay who knew what, when.</h2>
+      <p>The hash-chained audit trail is tamper-evident. Export includes verification status and an escalation-ready chronology for review.</p>
+      <div class="inline-actions">
+        <button class="button" id="downloadAuditBtn" type="button">Download audit pack</button>
+        <button class="button" id="printAuditBtn" type="button">Printable chronology</button>
+        <button class="button" id="shaBtn" type="button">Verify SHA-256 head</button>
+      </div>
+      <p class="small-note" id="shaStatus" aria-live="polite"></p>
+    </div>
+    <div class="audit-panel">
+      <label class="range-label">Replay to event <output id="replayOut"></output>
+        <input type="range" id="replaySlider" min="1" max="1" value="1" />
+      </label>
+      <div class="replay-box" id="replayView"></div>
+      <div class="audit-list" id="auditView"></div>
+      <details class="chronology"><summary>Escalation chronology preview</summary><pre id="chronologyView"></pre></details>
+    </div>
+  </section>
+
+  <section class="band" id="eval" aria-labelledby="evalTitle">
+    <div class="section-head compact">
+      <div><p class="eyebrow">Local benchmark</p><h2 id="evalTitle">Checks you can rerun.</h2></div>
+      <button class="button primary" id="evalBtn" type="button">Run benchmark</button>
+    </div>
+    <div id="evalView"><p class="muted">Run benchmark cases, stress checks, convergence verification and read-once context measurement.</p></div>
+  </section>
+
+
+  <section class="band architecture-section" id="architecture" aria-labelledby="architectureTitle">
+    <div class="section-head compact">
+      <div><p class="eyebrow">Architecture</p><h2 id="architectureTitle">How the workspace fits together.</h2></div>
+      <p>Local deterministic handlers operate on typed blackboard state. External OCR, model, Irys and insurer adapters are integration points, not connected services in this build.</p>
+    </div>
+    <div class="architecture-flow" aria-label="ClaimMesh architecture flow">
+      <article><span>01</span><h3>Party workspaces</h3><p>Customer, garage, surveyor and insurer record updates, evidence and decisions.</p></article>
+      <article><span>02</span><h3>Sync + conflict policy</h3><p>Queued updates merge with clocks; differing values are preserved for human decision.</p></article>
+      <article><span>03</span><h3>Blackboard state</h3><p>Typed entries, signals, documents, convergence and synthesis carry provenance.</p></article>
+      <article><span>04</span><h3>Agent queue</h3><p>Configurable agents run with thresholds, dependencies, retries, gates and trace.</p></article>
+      <article><span>05</span><h3>Derived operations</h3><p>Checklist, ledger, service targets, settlement, tasks and portfolio recalculate.</p></article>
+      <article><span>06</span><h3>Audit + export</h3><p>Hash-chained replay, escalation chronology and blackboard import/export.</p></article>
+    </div>
+    <div class="architecture-grid">
+      <article><h3>Data model</h3><p><code>WorkspaceConfig</code> · <code>Party</code> · <code>Document</code> · <code>EvidenceFact</code> · <code>LedgerLine</code> · <code>AgentTask</code> · <code>TraceEntry</code> · <code>AuditEvent</code>. Configuration and dynamic records persist separately from derived views.</p></article>
+      <article><h3>Failure handling</h3><p>Disabled agents, low-confidence evidence, blocked dependencies and handler failures remain visible as failed or waiting tasks. Retries are bounded; human gates stop approval, conflict and comms actions.</p></article>
+      <article><h3>Security design</h3><p>Production design: authenticated party identity, role-based field visibility, consent and retention controls, encrypted transport/storage, signed audit events and provider credentials held server-side.</p></article>
+      <article><h3>Integration adapters</h3><p>Planned adapters: OCR/document intake, model extraction with provenance gate, hosted Irys/MCP blackboard, insurer claims-core APIs, garage/surveyor clients and messaging. None is claimed as connected here.</p></article>
+    </div>
+    <div class="faq-grid">
+      <details><summary>Why not an existing claims platform?</summary><p>ClaimMesh is an overlay for shared evidence and decisions across parties. It does not replace policy administration, payment rails or the insurer core.</p></details>
+      <details><summary>Why agents?</summary><p>Agents separate intake, evidence, conflict, approval, settlement and audit work into observable tasks with thresholds, retries and gates. In this build they are deterministic local handlers, not external model calls.</p></details>
+      <details><summary>Why a blackboard?</summary><p>Typed shared state lets each step cite facts, preserve disagreement and continue from exported state instead of rereading every document.</p></details>
+      <details><summary>What is real here?</summary><p>Configuration, dynamic records, recalculation, sync/conflict handling, agent queue, evidence graph, ledger, audit replay and exports run locally. Seed records and benchmark cases are labelled; hosted providers are not connected.</p></details>
+      <details><summary>How does it scale?</summary><p>The state model separates configuration, records, tasks, trace and audit. Production scaling requires authenticated multi-device sync, server persistence, queues, observability and provider adapters.</p></details>
+      <details><summary>How is privacy handled?</summary><p>This build stores workspace data in the browser. Production use requires consent, minimisation, RBAC, encryption, retention/deletion controls and audit access governance.</p></details>
+    </div>
+  </section>
+
+  <section class="split" aria-labelledby="businessTitle">
+    <div class="section-head">
+      <p class="eyebrow">Business &amp; GTM</p>
+      <h2 id="businessTitle">An overlay insurers can adopt without replacing the core.</h2>
+      <p id="businessWedge"></p>
+    </div>
+    <div class="business-grid" id="businessView"></div>
+  </section>
+
+  <section class="band evidence-docs" aria-labelledby="docsTitle">
+    <div class="section-head compact">
+      <div><p class="eyebrow">Source evidence</p><h2 id="docsTitle">Inspect the claim file.</h2></div>
+      <p id="evidenceMeta"></p>
+    </div>
+    <div class="docs-layout">
+      <div>
+        <div class="doc-list" id="docList" role="tablist" aria-label="Claim documents"></div>
+        <article class="doc-view" id="docView"></article>
+      </div>
+      <div class="qa-panel">
+        <h3>Ask the twin</h3>
+        <div class="qa-presets" id="qaPresets"></div>
+        <form class="qa-form" id="qaForm">
+          <label class="sr-only" for="qaInput">Ask the claim twin</label>
+          <input id="qaInput" type="text" placeholder="Why is this claim stuck?" autocomplete="off" />
+          <button class="button primary" type="submit">Ask</button>
+        </form>
+        <div class="qa-log" id="qaLog" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>
+    <strong>ClaimMesh v3</strong>
+    <span>Multi-party evidence trust layer for motor claims.</span>
+  </div>
+  <p>Evidence, approvals and operations stay in sync across parties — with provenance on every fact and a replayable audit trail. Workspace settings and records are stored locally in this browser. No insurer, OCR, LLM or hosted Irys service is connected in this build; benchmark figures are local checks, not live performance claims.</p>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/claim-core.js"></script>
+<script src="js/mesh-core.js"></script>
+<script src="js/v3-core.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
