@@ -1599,14 +1599,40 @@
     });
 
     var intakeFile = el("intakeFile");
-    if (intakeFile) intakeFile.addEventListener("change", function () {
+    function setIntakeText(text, label) {
+      el("intakeText").value = text;
+      intakeResult = V3.intakeCandidates(text);
+      intakeResult.label = label + " " + intakeResult.label;
+      intakeResult.candidates.forEach(function (c) { c.confirmed = false; });
+      renderIntake();
+    }
+    function loadScript(src) { return new Promise(function (res, rej) { var s=document.createElement("script"); s.src=src; s.onload=res; s.onerror=rej; document.head.appendChild(s); }); }
+    async function extractPdf(file) {
+      await loadScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      var pdf = await window.pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+      var pages = [];
+      for (var i=1;i<=pdf.numPages;i++){ var page=await pdf.getPage(i); var tc=await page.getTextContent(); pages.push(tc.items.map(function(x){return x.str;}).join("\n")); }
+      return pages.join("\n\n");
+    }
+    async function extractImage(file) {
+      await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js");
+      var result = await window.Tesseract.recognize(file, "eng");
+      return result.data.text;
+    }
+    if (intakeFile) intakeFile.addEventListener("change", async function () {
       var file = intakeFile.files && intakeFile.files[0]; if (!file) return;
-      file.text().then(function (text) {
-        el("intakeText").value = text;
-        intakeResult = V3.intakeCandidates(text);
-        intakeResult.candidates.forEach(function (c) { c.confirmed = false; });
-        renderIntake();
-      });
+      el("intakeView").innerHTML = '<p class="small-note">Extracting evidence from ' + esc(file.name) + '...</p>';
+      try {
+        var text, label;
+        if (/\.pdf$/i.test(file.name) || file.type === "application/pdf") { text = await extractPdf(file); label = "PDF text extracted in browser."; }
+        else if (/^image\//.test(file.type)) { text = await extractImage(file); label = "Image OCR completed in browser (Tesseract)."; }
+        else { text = await file.text(); label = "Text evidence loaded."; }
+        if (!text.trim()) throw new Error("No readable text found. Scanned PDFs need image OCR upload.");
+        setIntakeText(text, label);
+      } catch (err) {
+        el("intakeView").innerHTML = '<p class="small-note">Extraction failed: ' + esc(err.message || err) + ' Paste evidence text instead.</p>';
+      }
     });
     el("intakeBtn").addEventListener("click", function () {
       intakeResult = V3.intakeCandidates(el("intakeText").value);

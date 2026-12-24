@@ -379,7 +379,7 @@
   <section class="split" aria-labelledby="intakeTitle">
     <div class="section-head">
       <p class="eyebrow">Document intake</p>
-      <h2 id="intakeTitle">Upload or paste evidence. Confirm before it becomes truth.</h2>
+      <h2 id="intakeTitle">Upload PDF, image or paste evidence. Confirm before it becomes truth.</h2>
       <p>Candidate facts carry line-level provenance and remain outside the twin until a human confirms them. Nothing enters the claim twin without human confirmation.</p>
     </div>
     <div class="intake-panel">
@@ -389,7 +389,7 @@ Accident date: 14 Dec 2026
 Garage estimate: Rs 2,14,300
 Driving licence and RC book uploaded</textarea>
       </label>
-      <label class="import-label">Upload claim evidence (.txt, .md, .csv, .json)<input id="intakeFile" type="file" accept=".txt,.md,.csv,.json,text/plain,text/markdown,text/csv,application/json"></label>
+      <label class="import-label">Upload claim evidence (PDF, image OCR, .txt, .md, .csv, .json)<input id="intakeFile" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.md,.csv,.json,application/pdf,image/*,text/plain,text/markdown,text/csv,application/json"></label>
       <button class="button primary" id="intakeBtn" type="button">Extract candidate facts</button>
       <div id="intakeView" aria-live="polite"></div>
     </div>

@@ -1,0 +1,544 @@
+{
+  "generatedAt": "2026-12-24T07:31:11.111Z",
+  "label": "24 varied SYNTHETIC motor-claim cases; deterministic extraction + documented rule layer vs generator ground truth. No OCR/LLM/hosted Irys call. Synthetic cases authored by the same team as the extractor: treat as an upper bound, not live-file accuracy.",
+  "method": {
+    "cases": 24,
+    "seed": 20261224,
+    "documentsPerCase": 5,
+    "extractor": "js/v3-core.js intakeCandidates (registration/amount/date regex candidates with line provenance)",
+    "ruleLayer": "distinct registrations => registration conflict; place-of-accident vs place-of-incident string mismatch => location conflict; estimate > claimed x 1.02 => amount gap; keyword scan of surveyor missing-document line (licence/license, RC book, cheque)",
+    "trapsIncluded": [
+      "spaced FIR registration (MH 12 KT 4821) in 2 cases",
+      "claimed amount in INR lakh format in 2 cases",
+      "missing-document abbreviations (DL copy / registration certificate) in 3 cases",
+      "location synonyms (Ph-2 / Rd) in 2 clean cases",
+      "rounding-level estimate differences (<=1%) in 4 cases, labelled no-gap",
+      "next-day FIR report date in all cases, labelled not-a-conflict",
+      "clean no-conflict cases included for false-positive measurement"
+    ],
+    "limits": [
+      "Clean generated text only; no OCR noise, scans, handwriting or PDF layout.",
+      "Ground truth is generator parameters, not independent human labelling.",
+      "Rule layer is the benchmark's documented mirror of product logic, not a hosted model.",
+      "Extractor takes at most one date/amount/registration per line, so the second policy-period date on a shared line is missed in every case (24 of 28 fact misses).",
+      "24 cases is directional, not statistically powered for production claims."
+    ]
+  },
+  "extraction": {
+    "facts": {
+      "tp": 284,
+      "fp": 0,
+      "fn": 28,
+      "precision": 1,
+      "recall": 0.91
+    },
+    "provenanceCoverage": 1,
+    "candidatesWithProvenance": 373,
+    "candidatesTotal": 373
+  },
+  "conflicts": {
+    "overall": {
+      "tp": 64,
+      "fp": 1,
+      "fn": 10,
+      "tn": 69,
+      "precision": 0.985,
+      "recall": 0.865
+    },
+    "byType": {
+      "registration": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 2,
+        "tn": 10,
+        "precision": 1,
+        "recall": 0.857
+      },
+      "location": {
+        "tp": 12,
+        "fp": 1,
+        "fn": 0,
+        "tn": 11,
+        "precision": 0.923,
+        "recall": 1
+      },
+      "amountGap": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 2,
+        "tn": 12,
+        "precision": 1,
+        "recall": 0.833
+      },
+      "missingDocs": {
+        "tp": 30,
+        "fp": 0,
+        "fn": 6,
+        "tn": 36,
+        "precision": 1,
+        "recall": 0.833
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "CLM-2026-5500",
+      "truth": {
+        "registration": true,
+        "location": true,
+        "amountGap": true,
+        "missingDocs": []
+      },
+      "detected": {
+        "registration": true,
+        "location": true,
+        "amountGap": true,
+        "missingDocs": []
+      }
+    },
+    {
+      "id": "CLM-2026-5507",
+      "truth": {
+        "registration": true,
+        "location": false,
+        "amountGap": true,
+        "missingDocs": [
+          "licence"
+        ]
+      },
+      "detected": {
+        "registration": true,
+        "location": false,
+        "amountGap": true,
+        "missingDocs": [
+          "licence"
+        ]
+      }
+    },
+    {
+      "id": "CLM-2026-5514",
+      "truth": {
+        "registration": true,
+        "location": true,
+        "amountGap": true,
+        "missingDocs": [
+          "licence",
+          "rc"
+        ]
+      },
+      "detected": {
+        "registration": true,
+        "location": true,
+        "amountGap": false,
+        "missingDocs": [
+          "licence",
+          "rc"
+        ]
+      }
+    },
+    {
+      "id": "CLM-2026-5521",
+      "truth": {
+        "registration": true,
+        "location": false,
+        "amountGap": false,
+        "missingDocs": [
+          "licence",
+          "rc",
+          "cheque"
+        ]
+      },
+      "detected": {
+        "registration": false,
+        "location": false,
+        "amountGap": false,
+        "missingDocs": [
+          "licence",
+          "rc",
+          "cheque"
+        ]
+      }
+    },
+    {
+      "id": "CLM-2026-5528",
+      "truth": {
+        "registration": true,
+        "location": true,
+        "amountGap": false,
+        "missingDocs": []
+      },
+      "detected": {
+        "registration": true,
+        "location": true,
+        "amountGap": false,
+        "missingDocs": []
+      }
+    },
+    {
+      "id": "CLM-2026-5535",
+      "truth": {
+        "registration": true,
+        "location": false,
+        "amountGap": false,
+        "missingDocs": [
+          "licence"
+        ]
+      },
+      "detected": {
+        "registration": true,
+        "location": true,
+        "amountGap": false,
+        "missingDocs": [
+          "licence"
+        ]
+      }
+    },
+    {
+      "id": "CLM-2026-5542",
+      "truth": {
+        "registration": true,
+        "location": true,
+        "amountGap": true,
+        "missingDocs": [
+          "licence",
+          "rc"
+        ]
+      },
+      "detected": {
+        "registration": true,
+        "location": true,
+        "amountGap": true,
+        "missingDocs": []
+      }
+    },
+    {
+      "id": "CLM-2026-5549",
+      "truth": {
+        "registration": false,
+        "location": false,
+        "amountGap": true,
+        "missingDocs": [
+          "licence",
+          "rc",
+          "cheque"
+        ]
+      },
+      "detected": {
+        "registration": false,
+        "location": false,
+        "amountGap": true,
+        "missingDocs": [
+          "licence",
+          "rc",
+          "cheque"
+        ]
+      }
+    },
+    {
+      "id": "CLM-2026-5556",
+      "truth": {
+        "registration": false,
+        "location": true,
+        "amountGap": true,
+        "missingDocs": []
+      },
+      "detected": {
+        "registration": false,
+        "location": true,
+        "amountGap": true,
+        "missingDocs": []
+      }
+    },
+    {
+      "id": "CLM-2026-5563",
+      "truth": {
+        "registration": false,
+        "location": false,
+        "amountGap": false,
+        "missingDocs": [
+          "licence"
+        ]
+      },
+      "detected": {
+        "registration": false,
+        "location": false,
+        "amountGap": false,
+        "missingDocs": [
+          "licence"
+        ]
+      }
+    },
+    {
+      "id": "CLM-2026-5570",
+      "truth": {
+        "registration": false,
+        "location": true,
+        "amountGap": false,
+        "missingDocs": [
+          "licence",
+          "rc"
+        ]
+      },
+      "detected": {
+        "registration": false,
+        "location": true,
+        "amountGap": false,
+        "missingDocs": [
+          "licence",
+          "rc"
+        ]
+      }
+    },
+    {
+      "id": "CLM-2026-5577",
+      "truth": {
+        "registration": false,
+        "location": false,
+        "amountGap": false,
+        "missingDocs": [
+          "licence",
+          "rc",
+          "cheque"
+        ]
+      },
+      "detected": {
+        "registration": false,
+        "location": false,
+        "amountGap": false,
+        "missingDocs": [
+          "licence",
+          "rc",
+          "cheque"
+        ]
+      }
+    },
+    {
+      "id": "CLM-2026-5584",
+      "truth": {
+        "registration": true,
+        "location": true,
+        "amountGap": true,
+        "missingDocs": []
+      },
+      "detected": {
+        "registration": true,
+        "location": true,
+        "amountGap": true,
+        "missingDocs": []
+      }
+    },
+    {
+      "id": "CLM-2026-5591",
+      "truth": {
+        "registration": true,
+        "location": false,
+        "amountGap": true,
+        "missingDocs": [
+          "licence"
+        ]
+      },
+      "detected": {
+        "registration": true,
+        "location": false,
+        "amountGap": true,
+        "missingDocs": [
+          "licence"
+        ]
+      }
+    },
+    {
+      "id": "CLM-2026-5598",
+      "truth": {
+        "registration": true,
+        "location": true,
+        "amountGap": true,
+        "missingDocs": [
+          "licence",
+          "rc"
+        ]
+      },
+      "detected": {
+        "registration": true,
+        "location": true,
+        "amountGap": false,
+        "missingDocs": [
+          "licence",
+          "rc"
+        ]
+      }
+    },
+    {
+      "id": "CLM-2026-5605",
+      "truth": {
+        "registration": true,
+        "location": false,
+        "amountGap": false,
+        "missingDocs": [
+          "licence",
+          "rc",
+          "cheque"
+        ]
+      },
+      "detected": {
+        "registration": false,
+        "location": false,
+        "amountGap": false,
+        "missingDocs": [
+          "licence",
+          "rc",
+          "cheque"
+        ]
+      }
+    },
+    {
+      "id": "CLM-2026-5612",
+      "truth": {
+        "registration": true,
+        "location": true,
+        "amountGap": false,
+        "missingDocs": []
+      },
+      "detected": {
+        "registration": true,
+        "location": true,
+        "amountGap": false,
+        "missingDocs": []
+      }
+    },
+    {
+      "id": "CLM-2026-5619",
+      "truth": {
+        "registration": true,
+        "location": false,
+        "amountGap": false,
+        "missingDocs": [
+          "licence"
+        ]
+      },
+      "detected": {
+        "registration": true,
+        "location": false,
+        "amountGap": false,
+        "missingDocs": [
+          "licence"
+        ]
+      }
+    },
+    {
+      "id": "CLM-2026-5626",
+      "truth": {
+        "registration": true,
+        "location": true,
+        "amountGap": true,
+        "missingDocs": [
+          "licence",
+          "rc"
+        ]
+      },
+      "detected": {
+        "registration": true,
+        "location": true,
+        "amountGap": true,
+        "missingDocs": []
+      }
+    },
+    {
+      "id": "CLM-2026-5633",
+      "truth": {
+        "registration": false,
+        "location": false,
+        "amountGap": true,
+        "missingDocs": [
+          "licence",
+          "rc",
+          "cheque"
+        ]
+      },
+      "detected": {
+        "registration": false,
+        "location": false,
+        "amountGap": true,
+        "missingDocs": [
+          "licence",
+          "rc",
+          "cheque"
+        ]
+      }
+    },
+    {
+      "id": "CLM-2026-5640",
+      "truth": {
+        "registration": false,
+        "location": true,
+        "amountGap": true,
+        "missingDocs": []
+      },
+      "detected": {
+        "registration": false,
+        "location": true,
+        "amountGap": true,
+        "missingDocs": []
+      }
+    },
+    {
+      "id": "CLM-2026-5647",
+      "truth": {
+        "registration": false,
+        "location": false,
+        "amountGap": false,
+        "missingDocs": [
+          "licence"
+        ]
+      },
+      "detected": {
+        "registration": false,
+        "location": false,
+        "amountGap": false,
+        "missingDocs": [
+          "licence"
+        ]
+      }
+    },
+    {
+      "id": "CLM-2026-5654",
+      "truth": {
+        "registration": false,
+        "location": true,
+        "amountGap": false,
+        "missingDocs": [
+          "licence",
+          "rc"
+        ]
+      },
+      "detected": {
+        "registration": false,
+        "location": true,
+        "amountGap": false,
+        "missingDocs": []
+      }
+    },
+    {
+      "id": "CLM-2026-5661",
+      "truth": {
+        "registration": false,
+        "location": false,
+        "amountGap": false,
+        "missingDocs": [
+          "licence",
+          "rc",
+          "cheque"
+        ]
+      },
+      "detected": {
+        "registration": false,
+        "location": false,
+        "amountGap": false,
+        "missingDocs": [
+          "licence",
+          "rc",
+          "cheque"
+        ]
+      }
+    }
+  ]
+}

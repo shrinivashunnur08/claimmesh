@@ -205,3 +205,7 @@ ROI result is claimed in this report.
 - **Scalability.** Config, records, tasks, trace and audit are separate
   state layers; production scaling needs server persistence, authenticated
   multi-device sync, queues and observability.
+
+
+## Upgrade proof (24 Dec 2026)
+ 24-case synthetic benchmark (scripts/run-benchmark.mjs, seeded, honestly labelled): extraction precision 1.000, recall 0.910, provenance 1.000; conflict detection precision 0.985, recall 0.865. Browser intake now extracts PDF text (pdf.js) and image OCR (Tesseract.js) with human confirmation. 56-second captioned demo video and 8-page premium research deck prepared.
